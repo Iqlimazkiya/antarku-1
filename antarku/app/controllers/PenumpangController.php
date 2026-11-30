@@ -177,13 +177,20 @@ class PenumpangController extends Controller {
         redirect('penumpang/pesanan/' . $id);
     }
 
-    public function riwayat(): void {
+    public function riwayat(): void
+    {
         $this->guard('penumpang');
         $f = in_array($_GET['filter'] ?? '', ['selesai', 'dibatalkan'], true) ? $_GET['filter'] : 'semua';
         $m = new Pesanan();
         $this->render('penumpang/riwayat', [
-            'title' => 'Riwayat', 'topTitle' => 'Riwayat', 'nav' => 'penumpang', 'active' => 'riwayat',
-            'filter' => $f, 'daftar' => $m->riwayatPenumpang($this->pid(), $f), 'bulanIni' => $m->jumlahBulanIni($this->pid()),
+            'title' => 'Riwayat',
+            'topTitle' => 'Riwayat',
+            'nav' => 'penumpang',
+            'active' => 'riwayat',
+            'filter' => $f,
+            'poll' => poll_tag('api/riwayat/sig', $m->sigPenumpang($this->pid())),
+            'daftar' => $m->riwayatPenumpang($this->pid(), $f),
+            'bulanIni' => $m->jumlahBulanIni($this->pid()),
         ]);
     }
 
