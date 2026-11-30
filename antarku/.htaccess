@@ -1,0 +1,10 @@
+# Semua URL yang bukan file/folder nyata diarahkan ke front controller.
+
+# File statis (css, js, gambar di public/assets) tetap disajikan langsung.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
